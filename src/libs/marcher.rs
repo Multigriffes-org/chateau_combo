@@ -30,13 +30,18 @@ impl Marcher {
         self.disponible
     }
     pub fn acheter(&mut self, indice: u8) -> Result<Carte, &str> {
-        if let EmplacementCarte::Occupe(carte) = &self.contenu[indice as usize] {
-            let carte_acheter = carte.clone();
-            self.contenu[indice as usize] = EmplacementCarte::Vide;
-            self.reaprovisionner();
-            Result::Ok(carte_acheter)
-        } else {
-            Result::Err("Il n'y a pas de carte")
+        match self.contenu.get(indice as usize) {
+            Some(emplacement) => {
+                if let EmplacementCarte::Occupe(carte) = emplacement {
+                    let carte_acheter = carte.clone();
+                    self.contenu[indice as usize] = EmplacementCarte::Vide;
+                    self.reaprovisionner();
+                    Result::Ok(carte_acheter)
+                } else {
+                    Err("Il n'y a pas de carte")
+                }
+            }
+            None => Err("Indice trop grand"),
         }
     }
 
