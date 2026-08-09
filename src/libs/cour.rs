@@ -91,7 +91,7 @@ impl Cour {
             meilleur_bourse.ajouter(nbr);
         }
     }
-    pub fn nbr_blason_type(&self, blason: &Blason) -> u8 {
+    pub fn nbr_blason_type(&self, blason: Blason) -> u8 {
         let mut nbr = 0;
         for colonne in self.grille.iter() {
             for emplacement in colonne {
@@ -177,7 +177,7 @@ impl Cour {
             Blason::Religieux,
         ];
         let mut nbr = 0;
-        for blason in blasons.iter() {
+        for blason in blasons {
             if self.nbr_blason_type(blason) > 1 {
                 nbr += 1;
             }

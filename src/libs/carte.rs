@@ -5,7 +5,7 @@ pub enum Origine {
     Village,
 }
 
-#[derive(PartialEq, Clone, Debug)]
+#[derive(PartialEq, Clone, Debug, Copy)]
 pub enum Blason {
     Vide,
     Noble,
@@ -123,12 +123,12 @@ impl Carte {
     pub fn nbr_blason(&self) -> u8 {
         if self.blason2 == Blason::Vide { 1 } else { 2 }
     }
-    pub fn nbr_blason_type(&self, blason: &Blason) -> u8 {
+    pub fn nbr_blason_type(&self, blason: Blason) -> u8 {
         let mut nbr = 0;
-        if &self.blason1 == blason {
+        if self.blason1 == blason {
             nbr += 1
         }
-        if &self.blason2 == blason {
+        if self.blason2 == blason {
             nbr += 1
         }
         nbr

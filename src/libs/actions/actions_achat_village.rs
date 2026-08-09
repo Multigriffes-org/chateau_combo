@@ -46,7 +46,7 @@ fn mandiante(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
 fn moine(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     // 1 clef par religieux
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour_mut().nbr_blason_type(&Blason::Religieux);
+        let nbr = joueur.cour_mut().nbr_blason_type(Blason::Religieux);
         joueur.ajouter_clef(nbr);
     }
 }
@@ -103,7 +103,7 @@ fn forgeronne_1(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_c
     if nom_joueur != nom_joueur_choisi {
         let mut nbr = 0;
         if let Some(joueur_choisi) = partie.joueurs().get(nom_joueur_choisi) {
-            nbr = joueur_choisi.cour().nbr_blason_type(&Blason::Noble);
+            nbr = joueur_choisi.cour().nbr_blason_type(Blason::Noble);
         }
         if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
             joueur.ajouter_or(nbr);
@@ -135,11 +135,11 @@ fn sorciere(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_chois
     if nom_joueur != nom_joueur_choisi {
         let mut nbr = 0;
         if let Some(joueur_choisi) = partie.joueurs().get(nom_joueur_choisi) {
-            nbr = joueur_choisi.cour().nbr_blason_type(&Blason::Religieux);
+            nbr = joueur_choisi.cour().nbr_blason_type(Blason::Religieux);
         }
         if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
             joueur.ajouter_clef(nbr);
-            nbr = joueur.cour().nbr_blason_type(&Blason::Paysan);
+            nbr = joueur.cour().nbr_blason_type(Blason::Paysan);
             joueur.ajouter_or(nbr);
         }
     }
@@ -160,28 +160,28 @@ fn revolutionnaire(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) 
 
 fn serrurier(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Artisan);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Artisan);
         joueur.ajouter_clef(nbr);
     }
 }
 
 fn inventeur(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Erudit);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Erudit);
         joueur.ajouter_or(nbr);
     }
 }
 
 fn maitre_d_armes(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Militaire);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Militaire);
         joueur.ajouter_or(nbr);
     }
 }
 
 fn agriculteur(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Paysan);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Paysan);
         joueur.ajouter_clef(nbr);
     }
 }
@@ -190,7 +190,7 @@ fn artificier_1(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_c
     if nom_joueur != nom_joueur_choisi {
         let mut nbr = 0;
         if let Some(joueur_choisi) = partie.joueurs().get(nom_joueur_choisi) {
-            nbr = joueur_choisi.cour().nbr_blason_type(&Blason::Artisan);
+            nbr = joueur_choisi.cour().nbr_blason_type(Blason::Artisan);
         }
         if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
             joueur.ajouter_or(nbr);
@@ -229,11 +229,11 @@ fn espion(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_choisi:
     if nom_joueur != nom_joueur_choisi {
         let mut nbr = 0;
         if let Some(joueur_choisi) = partie.joueurs().get(nom_joueur_choisi) {
-            nbr = joueur_choisi.cour().nbr_blason_type(&Blason::Militaire);
+            nbr = joueur_choisi.cour().nbr_blason_type(Blason::Militaire);
         }
         if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
             joueur.ajouter_clef(nbr);
-            nbr = joueur.cour().nbr_blason_type(&Blason::Erudit);
+            nbr = joueur.cour().nbr_blason_type(Blason::Erudit);
             joueur.ajouter_or(nbr);
         }
     }
@@ -241,22 +241,22 @@ fn espion(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_choisi:
 
 fn epiciere(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Artisan);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Artisan);
         joueur.ajouter_or(nbr * 2);
     }
 }
 
 fn medecin(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let mut nbr = joueur.cour().nbr_blason_type(&Blason::Paysan);
-        nbr += joueur.cour().nbr_blason_type(&Blason::Erudit);
+        let mut nbr = joueur.cour().nbr_blason_type(Blason::Paysan);
+        nbr += joueur.cour().nbr_blason_type(Blason::Erudit);
         joueur.ajouter_or(nbr);
     }
 }
 
 fn sculptrice(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Religieux);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Religieux);
         joueur.ajouter_clef(nbr);
     }
 }
@@ -282,7 +282,7 @@ fn pecheur(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
 
 fn batard(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Noble);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Noble);
         joueur.ajouter_clef(nbr);
     }
 }
@@ -304,7 +304,7 @@ fn milicien_1(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_cho
     if nom_joueur != nom_joueur_choisi {
         let mut nbr = 0;
         if let Some(joueur_choisi) = partie.joueurs().get(nom_joueur_choisi) {
-            nbr = joueur_choisi.cour().nbr_blason_type(&Blason::Paysan);
+            nbr = joueur_choisi.cour().nbr_blason_type(Blason::Paysan);
         }
         if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
             joueur.ajouter_or(nbr);
@@ -327,7 +327,7 @@ fn usurpateur(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
 
 fn boulangere(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let mut nbr = joueur.cour().nbr_blason_type(&Blason::Paysan);
+        let mut nbr = joueur.cour().nbr_blason_type(Blason::Paysan);
         joueur.ajouter_or(nbr);
         nbr = joueur.cour().nbr_carte_village();
         joueur.ajouter_clef(nbr);
@@ -343,7 +343,7 @@ fn ecuyer(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
 
 fn horlogere(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
-        let nbr = joueur.cour().nbr_blason_type(&Blason::Artisan);
+        let nbr = joueur.cour().nbr_blason_type(Blason::Artisan);
         joueur.ajouter_or(nbr);
     }
 }
@@ -352,7 +352,7 @@ fn barbare_1(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_choi
     if nom_joueur != nom_joueur_choisi {
         let mut nbr = 0;
         if let Some(joueur_choisi) = partie.joueurs().get(nom_joueur_choisi) {
-            nbr = joueur_choisi.cour().nbr_blason_type(&Blason::Erudit);
+            nbr = joueur_choisi.cour().nbr_blason_type(Blason::Erudit);
         }
         if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
             joueur.ajouter_or(nbr);
