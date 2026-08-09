@@ -72,7 +72,7 @@ fn aubergiste(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     }
 }
 
-fn cailleuse_de_pierre(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn tailleuse_de_pierre(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     // 1 reduction village
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_village();
