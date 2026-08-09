@@ -1,0 +1,329 @@
+[
+  {
+    "nom": "Fossoyeur",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Religieux",
+    "blason2": "Erudit",
+    "deplace_messager": false,
+    "bourse": {
+      "Oui": {
+        "max": 8
+      }
+    }
+  },
+  {
+    "nom": "Doyenne",
+    "origine": "Chateau",
+    "prix": 3,
+    "blason1": "Noble",
+    "blason2": "Noble",
+    "deplace_messager": false,
+    "bourse": {
+      "Oui": {
+        "max": 5
+      }
+    }
+  },
+  {
+    "nom": "Intendant",
+    "origine": "Chateau",
+    "prix": 0,
+    "blason1": "Noble",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": {
+      "Oui": {
+        "max": 3
+      }
+    }
+  },
+  {
+    "nom": "Générale",
+    "origine": "Chateau",
+    "prix": 7,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Baron",
+    "origine": "Chateau",
+    "prix": 3,
+    "blason1": "Noble",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Officier",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Sa sainteté",
+    "origine": "Chateau",
+    "prix": 7,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Juge",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Mère supérieur",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Religieux",
+    "blason2": "Religieux",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Templier",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Religieux",
+    "blason2": "Militaire",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Veilleur",
+    "origine": "Chateau",
+    "prix": 6,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Aumônier",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Apothicaire",
+    "origine": "Chateau",
+    "prix": 3,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Cardinale",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Architecte",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Sa majesté la reine",
+    "origine": "Chateau",
+    "prix": 7,
+    "blason1": "Noble",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Professeur",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Chevaleresse",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Princesse",
+    "origine": "Chateau",
+    "prix": 3,
+    "blason1": "Noble",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Dévot",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Orfèvre",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Erudit",
+    "blason2": "Artisan",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Son altesse",
+    "origine": "Chateau",
+    "prix": 6,
+    "blason1": "Noble",
+    "blason2": "Religieux",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Mécène",
+    "origine": "Chateau",
+    "prix": 7,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Nonne",
+    "origine": "Chateau",
+    "prix": 3,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Chancelière",
+    "origine": "Chateau",
+    "prix": 6,
+    "blason1": "Noble",
+    "blason2": "Erudit",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Souffleur de verre",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Maître de guilde",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Artisan",
+    "blason2": "Artisan",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Bouffon",
+    "origine": "Chateau",
+    "prix": 3,
+    "blason1": "Noble",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Capitaine",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Militaire",
+    "blason2": "Militaire",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Prêteur sur gages",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Duchesse",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Noble",
+    "blason2": "Noble",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Pèlerin",
+    "origine": "Chateau",
+    "prix": 6,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Alchimiste",
+    "origine": "Chateau",
+    "prix": 6,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Prince",
+    "origine": "Chateau",
+    "prix": 6,
+    "blason1": "Noble",
+    "blason2": "Vide",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Scribe",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Astronome",
+    "origine": "Chateau",
+    "prix": 5,
+    "blason1": "Erudit",
+    "blason2": "Erudit",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Châtelaine",
+    "origine": "Chateau",
+    "prix": 2,
+    "blason1": "Noble",
+    "blason2": "Artisan",
+    "deplace_messager": false
+  },
+  {
+    "nom": "Banquière",
+    "origine": "Chateau",
+    "prix": 7,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": true
+  },
+  {
+    "nom": "Garde royal",
+    "origine": "Chateau",
+    "prix": 4,
+    "blason1": "Noble",
+    "blason2": "Militaire",
+    "deplace_messager": true
+  }
+]

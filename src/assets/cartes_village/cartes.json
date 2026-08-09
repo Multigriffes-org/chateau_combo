@@ -1,0 +1,385 @@
+[
+  {
+    "nom": "Miraculée",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Religieux",
+    "blason2": "Religieux",
+    "deplace_messager": true,
+    "bourse": {
+      "Oui": {
+        "max": 4
+      }
+    }
+  },
+  {
+    "nom": "Horlogère",
+    "origine": "Village",
+    "prix": 3,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Tailleuse de pierre",
+    "origine": "Village",
+    "prix": 3,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Barbare",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Artificier",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Écuyer",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Épicière",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Mendiante",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Bûcheron",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Charpentier",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Inventeur",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Erudit",
+    "blason2": "Erudit",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Boulangère",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Usurpateur",
+    "origine": "Village",
+    "prix": 5,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Serrurier",
+    "origine": "Village",
+    "prix": 4,
+    "blason1": "Artisan",
+    "blason2": "Paysan",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Bâtard",
+    "origine": "Village",
+    "prix": 4,
+    "blason1": "Noble",
+    "blason2": "Paysan",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Moine",
+    "origine": "Village",
+    "prix": 4,
+    "blason1": "Religieux",
+    "blason2": "Paysan",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Forgeronne",
+    "origine": "Village",
+    "prix": 5,
+    "blason1": "Militaire",
+    "blason2": "Artisan",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Mercenaire",
+    "origine": "Village",
+    "prix": 6,
+    "blason1": "Militaire",
+    "blason2": "Paysan",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Vigneron",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Erudit",
+    "blason2": "Paysan",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Pêcheur",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Paysan",
+    "blason2": "Paysan",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Sorcière",
+    "origine": "Village",
+    "prix": 4,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Philosophe",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Armurière",
+    "origine": "Village",
+    "prix": 3,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Milicien",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Espion",
+    "origine": "Village",
+    "prix": 4,
+    "blason1": "Erudit",
+    "blason2": "Militaire",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Bergère",
+    "origine": "Village",
+    "prix": 5,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Agricultrice",
+    "origine": "Village",
+    "prix": 5,
+    "blason1": "Paysan",
+    "blason2": "Paysan",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Révolutionnaire",
+    "origine": "Village",
+    "prix": 4,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Boureau",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Militaire",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Voyageuse",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Médecin",
+    "origine": "Village",
+    "prix": 5,
+    "blason1": "Erudit",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Brigand",
+    "origine": "Village",
+    "prix": 7,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": "Non"
+  },
+  {
+    "nom": "Maître d'armes",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Militaire",
+    "blason2": "Militaire",
+    "deplace_messager": false,
+    "bourse": {
+      "Oui": {
+        "max": 4
+      }
+    }
+  },
+  {
+    "nom": "Potier",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Artisan",
+    "blason2": "Artisan",
+    "deplace_messager": true,
+    "bourse": {
+      "Oui": {
+        "max": 4
+      }
+    }
+  },
+  {
+    "nom": "Sculptrice",
+    "origine": "Village",
+    "prix": 3,
+    "blason1": "Religieux",
+    "blason2": "Artisan",
+    "deplace_messager": true,
+    "bourse": {
+      "Oui": {
+        "max": 7
+      }
+    }
+  },
+  {
+    "nom": "Aubergiste",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Artisan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": {
+      "Oui": {
+        "max": 6
+      }
+    }
+  },
+  {
+    "nom": "Apiculteur",
+    "origine": "Village",
+    "prix": 2,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": false,
+    "bourse": {
+      "Oui": {
+        "max": 9
+      }
+    }
+  },
+  {
+    "nom": "Curé",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Religieux",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": {
+      "Oui": {
+        "max": 5
+      }
+    }
+  },
+  {
+    "nom": "Fermière",
+    "origine": "Village",
+    "prix": 0,
+    "blason1": "Paysan",
+    "blason2": "Vide",
+    "deplace_messager": true,
+    "bourse": {
+      "Oui": {
+        "max": 5
+      }
+    }
+  }
+]
