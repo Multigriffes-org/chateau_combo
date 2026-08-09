@@ -28,7 +28,7 @@ impl Bourse {
         Bourse {
             stock: 0,
             max,
-            gain_par_or,
+            gain_par_or: 2,
         }
     }
     pub fn ajouter(&mut self, nbr: u8) {
@@ -99,7 +99,7 @@ impl Carte {
             blason1,
             blason2,
             deplace_messager,
-            bourse: EstBourse::Oui(Bourse::nouvelle_bourse(bourse_max, bourse_gain_par_or)),
+            bourse: EstBourse::Oui(Bourse::nouvelle_bourse(bourse_max)),
         }
     }
     pub fn print(&self) {

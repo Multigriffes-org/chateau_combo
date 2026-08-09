@@ -73,7 +73,7 @@ impl Cour {
     }
     pub fn remplir_meilleur_bourse(&mut self) {
         if self.nbr_carte_bourse() != 0 {
-            let mut meilleur_bourse: &mut Bourse = &mut Bourse::nouvelle_bourse(0, 0);
+            let mut meilleur_bourse: &mut Bourse = &mut Bourse::nouvelle_bourse(0);
             let mut max_or = 0;
             for colonne in self.grille.iter_mut() {
                 for emplacement in colonne {
@@ -306,7 +306,6 @@ mod tests {
                         Blason::Vide,
                         true,
                         7,
-                        2,
                     )),
                     EmplacementCarte::Occupe(Carte::nouvelle_carte(
                         "hihi",
