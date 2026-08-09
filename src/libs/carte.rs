@@ -1,11 +1,15 @@
 #![allow(dead_code)]
-#[derive(PartialEq, Clone, Debug)]
+
+use serde::{Deserialize, Serialize};
+use std::fs;
+
+#[derive(PartialEq, Clone, Debug, Deserialize, Serialize)]
 pub enum Origine {
     Chateau,
     Village,
 }
 
-#[derive(PartialEq, Clone, Debug, Copy)]
+#[derive(PartialEq, Clone, Debug, Copy, Deserialize, Serialize)]
 pub enum Blason {
     Vide,
     Noble,
@@ -16,15 +20,26 @@ pub enum Blason {
     Paysan,
 }
 
-#[derive(Clone, PartialEq)]
+//impl u8 {
+//    fn default_bourse() -> u8 {
+//        2
+//    }
+//}
+
+#[derive(Clone, PartialEq, Deserialize, Serialize, Debug)]
 pub struct Bourse {
+    #[serde(default)]
     stock: u8,
     max: u8,
+    #[serde(default = "Bourse::default_gain_par_or")]
     gain_par_or: u8,
 }
 
 impl Bourse {
-    pub fn nouvelle_bourse(max: u8, gain_par_or: u8) -> Bourse {
+    fn default_gain_par_or() -> u8 {
+        2
+    }
+    pub fn nouvelle_bourse(max: u8) -> Bourse {
         Bourse {
             stock: 0,
             max,
@@ -46,13 +61,19 @@ impl Bourse {
     }
 }
 
-#[derive(Clone, PartialEq)]
+#[derive(Clone, PartialEq, Deserialize, Serialize, Debug)]
 pub enum EstBourse {
     Non,
     Oui(Bourse),
 }
 
-#[derive(Clone, PartialEq)]
+impl Default for EstBourse {
+    fn default() -> Self {
+        EstBourse::Non
+    }
+}
+
+#[derive(Clone, PartialEq, Deserialize, Serialize, Debug)]
 pub struct Carte {
     nom: String,
     origine: Origine,
@@ -60,10 +81,21 @@ pub struct Carte {
     blason1: Blason,
     blason2: Blason,
     deplace_messager: bool,
+    #[serde(default)]
     bourse: EstBourse,
 }
 
 impl Carte {
+    pub fn nouvelles_cartes_json(path: &str) -> Result<Vec<Carte>, &str> {
+        if let Ok(contenu) = fs::read_to_string(path) {
+            match serde_json::from_str(contenu.as_str()) {
+                Ok(list) => Ok(list),
+                Err(_) => Err("Json invalide"),
+            }
+        } else {
+            Err("Impossible de lire le fichier")
+        }
+    }
     pub fn nouvelle_carte(
         nom: &str,
         origine: Origine,
@@ -90,7 +122,6 @@ impl Carte {
         blason2: Blason,
         deplace_messager: bool,
         bourse_max: u8,
-        bourse_gain_par_or: u8,
     ) -> Carte {
         Carte {
             nom: nom.to_string(),
@@ -141,4 +172,30 @@ pub enum EmplacementCarte {
     VillageRetourne,
     ChateauRetourne,
     Occupe(Carte),
+}
+
+mod tests {
+    #[allow(unused_imports)]
+    use crate::libs::carte::{Blason, Carte, Origine};
+    #[allow(unused_imports)]
+    use std::fs;
+
+    #[test]
+    fn test_json_deserialization() {
+        let deserialized_village =
+            Carte::nouvelles_cartes_json("src/assets/cartes_village/cartes.json").unwrap();
+        let deserialized_chateau =
+            Carte::nouvelles_cartes_json("src/assets/cartes_chateau/cartes.json").unwrap();
+        assert_eq!(39, deserialized_village.len());
+        assert_eq!(39, deserialized_chateau.len());
+
+        let _ = fs::write(
+            "test_result/json/deserialized_village.json",
+            serde_json::to_string_pretty(&deserialized_village).unwrap(),
+        );
+        let _ = fs::write(
+            "test_result/json/deserialized_chateau.json",
+            serde_json::to_string_pretty(&deserialized_chateau).unwrap(),
+        );
+    }
 }
