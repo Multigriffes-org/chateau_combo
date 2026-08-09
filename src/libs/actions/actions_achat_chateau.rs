@@ -286,3 +286,23 @@ fn intendant(partie: &mut Partie, _: (u8, u8), nom_joueur: String, _: String) {
         joueur.cour_mut().remplir_meilleur_bourse();
     }
 }
+
+fn fossoyeur(partie: &mut Partie, _: (u8, u8), nom_joueur: String, indice: u8) {
+    let mut nbr = 0;
+    if let Ok(prix_carte_defaussee) = partie.marcher_village().defausser_cartes_specifique(indice) {
+        nbr = prix_carte_defaussee;
+    }
+    if let Some(joueur) = partie.joueurs().get_mut(&nom_joueur) {
+        joueur.ajouter_or(nbr);
+    }
+}
+
+fn maitre_de_guilde(partie: &mut Partie, _: (u8, u8), nom_joueur: String, indice: u8) {
+    let mut nbr = 0;
+    if let Ok(prix_carte_defaussee) = partie.marcher_village().defausser_cartes_specifique(indice) {
+        nbr = prix_carte_defaussee;
+    }
+    if let Some(joueur) = partie.joueurs().get_mut(&nom_joueur) {
+        joueur.ajouter_clef(nbr);
+    }
+}

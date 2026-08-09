@@ -30,11 +30,11 @@ impl Marcher {
         self.disponible
     }
     pub fn acheter(&mut self, indice: u8) -> Result<Carte, &str> {
-        match self.contenu.get(indice as usize) {
+        match self.contenu.get_mut(indice as usize) {
             Some(emplacement) => {
                 if let EmplacementCarte::Occupe(carte) = emplacement {
                     let carte_acheter = carte.clone();
-                    self.contenu[indice as usize] = EmplacementCarte::Vide;
+                    *emplacement = EmplacementCarte::Vide;
                     self.reaprovisionner();
                     Result::Ok(carte_acheter)
                 } else {
@@ -45,13 +45,38 @@ impl Marcher {
         }
     }
 
-    pub fn defausser_cartes(&mut self) {}
+    pub fn defausser_cartes_specifique(&mut self, indice: u8) -> Result<u8, &str> {
+        match self.contenu.get_mut(indice as usize) {
+            Some(emplacement) => {
+                if let EmplacementCarte::Occupe(carte) = emplacement {
+                    let prix = carte.prix();
+                    self.defausse.defausser(carte.clone());
+                    *emplacement = EmplacementCarte::Vide;
+                    self.reaprovisionner();
+                    Ok(prix)
+                } else {
+                    Err("Il n'y a pas de carte")
+                }
+            }
+            None => Err("Indice trop grand"),
+        }
+    }
+
+    pub fn defausser_tout(&mut self) {
+        for emplacement in self.contenu.iter_mut() {
+            if let EmplacementCarte::Occupe(carte) = emplacement {
+                self.defausse.defausser(carte.clone());
+                *emplacement = EmplacementCarte::Vide;
+            }
+        }
+        self.reaprovisionner();
+    }
 
     fn reaprovisionner(&mut self) {
-        for i in 0..3 {
-            if self.contenu[i] == EmplacementCarte::Vide {
+        for emplacement in self.contenu.iter_mut() {
+            if *emplacement == EmplacementCarte::Vide {
                 match self.pioche.tirer() {
-                    Result::Ok(carte) => self.contenu[i] = EmplacementCarte::Occupe(carte),
+                    Result::Ok(carte) => *emplacement = EmplacementCarte::Occupe(carte),
                     Result::Err(_) => {
                         self.disponible = false;
                     }
@@ -59,8 +84,6 @@ impl Marcher {
             }
         }
     }
-
-    fn recuperation_defausse(&mut self) {}
 
     pub fn prix(&self) -> Result<[u8; 3], &str> {
         if let [
@@ -130,5 +153,8 @@ impl Defausse {
         let temp = self.contenu.clone();
         self.contenu = Vec::new();
         temp
+    }
+    fn defausser(&mut self, carte: Carte) {
+        self.contenu.push(carte);
     }
 }

@@ -372,3 +372,13 @@ fn mercenaire(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
         joueur.ajouter_or(nbr);
     }
 }
+
+fn bourreau(partie: &mut Partie, _: (u8, u8), nom_joueur: String, indice: u8) {
+    let mut nbr = 0;
+    if let Ok(prix_carte_defaussee) = partie.marcher_chateau().defausser_cartes_specifique(indice) {
+        nbr = prix_carte_defaussee;
+    }
+    if let Some(joueur) = partie.joueurs().get_mut(&nom_joueur) {
+        joueur.ajouter_or(nbr);
+    }
+}
