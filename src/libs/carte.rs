@@ -190,11 +190,11 @@ mod tests {
         assert_eq!(39, deserialized_chateau.len());
 
         let _ = fs::write(
-            "test_result/json/deserialized_village.json",
+            "output/json/deserialized_village.json",
             serde_json::to_string_pretty(&deserialized_village).unwrap(),
         );
         let _ = fs::write(
-            "test_result/json/deserialized_chateau.json",
+            "output/json/deserialized_chateau.json",
             serde_json::to_string_pretty(&deserialized_chateau).unwrap(),
         );
     }
