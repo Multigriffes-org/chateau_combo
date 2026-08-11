@@ -1,7 +1,7 @@
 #![allow(dead_code)]
 use fastrand;
 
-use crate::libs::carte::{Carte, EmplacementCarte};
+use crate::objets::carte::{Carte, EmplacementCarte};
 
 pub struct Marcher {
     pioche: Pioche,
@@ -11,7 +11,7 @@ pub struct Marcher {
 }
 
 impl Marcher {
-    pub fn nouveau_marcher(contenu_pioche: Vec<Carte>) -> Marcher {
+    fn nouveau_marcher(contenu_pioche: Vec<Carte>) -> Marcher {
         let pioche = Pioche::nouvelle_pioche(contenu_pioche);
         let mut marcher = Marcher {
             pioche,
@@ -26,10 +26,10 @@ impl Marcher {
         marcher.reaprovisionner();
         marcher
     }
-    pub fn disponible(&self) -> bool {
+    fn disponible(&self) -> bool {
         self.disponible
     }
-    pub fn acheter(&mut self, indice: u8) -> Result<Carte, &str> {
+    fn acheter(&mut self, indice: u8) -> Result<Carte, &str> {
         match self.contenu.get_mut(indice as usize) {
             Some(emplacement) => {
                 if let EmplacementCarte::Occupe(carte) = emplacement {
@@ -62,7 +62,7 @@ impl Marcher {
         }
     }
 
-    pub fn defausser_tout(&mut self) {
+    fn defausser_tout(&mut self) {
         for emplacement in self.contenu.iter_mut() {
             if let EmplacementCarte::Occupe(carte) = emplacement {
                 self.defausse.defausser(carte.clone());
@@ -85,7 +85,7 @@ impl Marcher {
         }
     }
 
-    pub fn prix(&self) -> Result<[u8; 3], &str> {
+    fn prix(&self) -> Result<[u8; 3], &str> {
         if let [
             EmplacementCarte::Occupe(carte1),
             EmplacementCarte::Occupe(carte2),
@@ -98,7 +98,7 @@ impl Marcher {
         }
     }
 
-    pub fn print(&self) {
+    fn print(&self) {
         for emplacement in self.contenu.iter() {
             match emplacement {
                 EmplacementCarte::VillageRetourne => println!("Carte village retournée"),
@@ -110,7 +110,7 @@ impl Marcher {
     }
 }
 
-pub struct Pioche {
+struct Pioche {
     taille_initiale: usize,
     contenu: Vec<Carte>,
 }

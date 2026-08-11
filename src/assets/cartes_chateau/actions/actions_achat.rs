@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-use crate::libs::{
+use crate::objets::{
     carte::{Blason, EmplacementCarte, EstBourse},
     other::Partie,
 };

@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 
-use crate::libs::cour::Cour;
+use crate::objets::cour::Cour;
 
 pub struct Joueur {
     nom: String,

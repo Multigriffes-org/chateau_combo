@@ -1,7 +1,7 @@
 #![allow(dead_code)]
 use std::slice::{Iter, IterMut};
 
-use crate::libs::carte::{Blason, Bourse, Carte, EmplacementCarte, EstBourse, Origine};
+use crate::objets::carte::{Blason, Bourse, Carte, EmplacementCarte, EstBourse, Origine};
 
 pub struct Cour {
     grille: [[EmplacementCarte; 5]; 5],
@@ -16,10 +16,10 @@ impl Cour {
     pub fn iter_mut(&mut self) -> IterMut<'_, [EmplacementCarte; 5]> {
         self.grille.iter_mut()
     }
-    pub fn iter(&mut self) -> Iter<'_, [EmplacementCarte; 5]> {
+    fn iter(&mut self) -> Iter<'_, [EmplacementCarte; 5]> {
         self.grille.iter()
     }
-    pub fn nouvelle_cour() -> Cour {
+    fn nouvelle_cour() -> Cour {
         Cour {
             grille: [
                 [
@@ -202,7 +202,7 @@ impl Cour {
         nbr
     }
 
-    pub fn est_vide(&self, emplacement: (u8, u8)) -> bool {
+    fn est_vide(&self, emplacement: (u8, u8)) -> bool {
         let (x, y) = emplacement;
         match self.grille.get(x as usize) {
             None => true,
@@ -215,7 +215,7 @@ impl Cour {
             },
         }
     }
-    pub fn est_occupe(&self, emplacement: (u8, u8)) -> bool {
+    fn est_occupe(&self, emplacement: (u8, u8)) -> bool {
         let (x, y) = emplacement;
         match self.grille.get(x as usize) {
             None => true,
@@ -228,7 +228,7 @@ impl Cour {
             },
         }
     }
-    pub fn inserer_carte(&mut self, carte: Carte, emplacement: (u8, u8)) -> Result<bool, &str> {
+    fn inserer_carte(&mut self, carte: Carte, emplacement: (u8, u8)) -> Result<bool, &str> {
         let (x, y) = emplacement;
         if self.emplacement_vide >= 9 {
             self.grille[4][4] = EmplacementCarte::Occupe(carte);
@@ -279,7 +279,7 @@ impl Cour {
 
 mod tests {
     #[allow(unused_imports)]
-    use crate::libs::{
+    use crate::objets::{
         carte::{Blason, Carte, EmplacementCarte, EstBourse, Origine},
         cour::Cour,
     };

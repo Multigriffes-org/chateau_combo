@@ -86,7 +86,7 @@ pub struct Carte {
 }
 
 impl Carte {
-    pub fn nouvelles_cartes_json(path: &str) -> Result<Vec<Carte>, &str> {
+    fn nouvelles_cartes_json(path: &str) -> Result<Vec<Carte>, &str> {
         if let Ok(contenu) = fs::read_to_string(path) {
             match serde_json::from_str(contenu.as_str()) {
                 Ok(list) => Ok(list),
@@ -176,7 +176,7 @@ pub enum EmplacementCarte {
 
 mod tests {
     #[allow(unused_imports)]
-    use crate::libs::carte::{Blason, Carte, Origine};
+    use crate::objets::carte::{Blason, Carte, Origine};
     #[allow(unused_imports)]
     use std::fs;
 

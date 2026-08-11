@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-use crate::libs::{
+use crate::objets::{
     carte::{Blason, EmplacementCarte, EstBourse},
     other::Partie,
 };
@@ -260,12 +260,6 @@ fn sculptrice(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
         joueur.ajouter_clef(nbr);
     }
 }
-
-// fn bourreau(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
-//     if let Some(_) = partie.joueurs().get(nom_joueur) {
-//         partie.marcher_chateau().
-//     }
-// }
 
 fn charpentier(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {

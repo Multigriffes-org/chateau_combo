@@ -1,7 +1,7 @@
 #![allow(dead_code)]
 use std::collections::HashMap;
 
-use crate::libs::{joueur::Joueur, marcher::Marcher};
+use crate::objets::{joueur::Joueur, marcher::Marcher};
 
 pub struct Partie {
     nbr_joueurs: u8,
@@ -14,7 +14,7 @@ impl Partie {
     pub fn joueurs(&mut self) -> &mut HashMap<String, Joueur> {
         &mut self.joueurs
     }
-    pub fn nbr_joueurs(&self) -> u8 {
+    fn nbr_joueurs(&self) -> u8 {
         self.nbr_joueurs
     }
     pub fn marcher_village(&mut self) -> &mut Marcher {
