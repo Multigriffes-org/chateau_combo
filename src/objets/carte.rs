@@ -62,18 +62,6 @@ impl Bourse {
 }
 
 #[derive(Clone, PartialEq, Deserialize, Serialize, Debug)]
-pub enum EstBourse {
-    Non,
-    Oui(Bourse),
-}
-
-impl Default for EstBourse {
-    fn default() -> Self {
-        EstBourse::Non
-    }
-}
-
-#[derive(Clone, PartialEq, Deserialize, Serialize, Debug)]
 pub struct Carte {
     nom: String,
     origine: Origine,
@@ -82,7 +70,7 @@ pub struct Carte {
     blason2: Blason,
     deplace_messager: bool,
     #[serde(default)]
-    bourse: EstBourse,
+    bourse: Option<Bourse>,
 }
 
 impl Carte {
@@ -90,7 +78,10 @@ impl Carte {
         if let Ok(contenu) = fs::read_to_string(path) {
             match serde_json::from_str(contenu.as_str()) {
                 Ok(list) => Ok(list),
-                Err(_) => Err("Json invalide"),
+                Err(erreur) => {
+                    eprintln!("{:?}", erreur);
+                    Err("Json invalide")
+                }
             }
         } else {
             Err("Impossible de lire le fichier")
@@ -111,7 +102,7 @@ impl Carte {
             blason1,
             blason2,
             deplace_messager,
-            bourse: EstBourse::Non,
+            bourse: None,
         }
     }
     pub fn nouvelle_carte_bourse(
@@ -130,7 +121,7 @@ impl Carte {
             blason1,
             blason2,
             deplace_messager,
-            bourse: EstBourse::Oui(Bourse::nouvelle_bourse(bourse_max)),
+            bourse: Some(Bourse::nouvelle_bourse(bourse_max)),
         }
     }
     pub fn print(&self) {
@@ -145,10 +136,10 @@ impl Carte {
     pub fn origine(&self) -> Origine {
         self.origine.clone()
     }
-    pub fn est_bourse_mut(&mut self) -> &mut EstBourse {
+    pub fn est_bourse_mut(&mut self) -> &mut Option<Bourse> {
         &mut self.bourse
     }
-    pub fn est_bourse(&self) -> &EstBourse {
+    pub fn est_bourse(&self) -> &Option<Bourse> {
         &self.bourse
     }
     pub fn nbr_blason(&self) -> u8 {
@@ -181,7 +172,20 @@ mod tests {
     use std::fs;
 
     #[test]
-    fn test_json_deserialization() {
+    fn test_json() {
+        let exemple_vec = Vec::from([Carte::nouvelle_carte_bourse(
+            "Test",
+            Origine::Chateau,
+            6,
+            Blason::Artisan,
+            Blason::Religieux,
+            true,
+            8,
+        )]);
+        let _ = fs::write(
+            "output/json/serialized_example.json",
+            serde_json::to_string_pretty(&exemple_vec).unwrap(),
+        );
         let deserialized_village =
             Carte::nouvelles_cartes_json("src/assets/cartes_village/cartes.json").unwrap();
         let deserialized_chateau =
@@ -190,11 +194,11 @@ mod tests {
         assert_eq!(39, deserialized_chateau.len());
 
         let _ = fs::write(
-            "output/json/deserialized_village.json",
+            "output/json/serialized_village.json",
             serde_json::to_string_pretty(&deserialized_village).unwrap(),
         );
         let _ = fs::write(
-            "output/json/deserialized_chateau.json",
+            "output/json/serialized_chateau.json",
             serde_json::to_string_pretty(&deserialized_chateau).unwrap(),
         );
     }

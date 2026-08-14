@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 use crate::objets::{
-    carte::{Blason, EmplacementCarte, EstBourse},
+    carte::{Blason, EmplacementCarte},
     other::Partie,
 };
 
@@ -63,7 +63,7 @@ fn banquiere_1(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
         for colonne in joueur.cour_mut().iter_mut() {
             for emplacement in colonne.iter_mut() {
                 if let EmplacementCarte::Occupe(carte) = emplacement {
-                    if let EstBourse::Oui(bourse) = carte.est_bourse_mut() {
+                    if let Some(bourse) = carte.est_bourse_mut() {
                         bourse.ajouter(2);
                     }
                 }
@@ -218,7 +218,7 @@ fn doyenne(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
         for colonne in joueur.cour_mut().iter_mut() {
             for emplacement in colonne.iter_mut() {
                 if let EmplacementCarte::Occupe(carte) = emplacement {
-                    if let EstBourse::Oui(bourse) = carte.est_bourse_mut() {
+                    if let Some(bourse) = carte.est_bourse_mut() {
                         bourse.ajouter(2);
                     }
                 }

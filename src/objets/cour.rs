@@ -1,7 +1,7 @@
 #![allow(dead_code)]
 use std::slice::{Iter, IterMut};
 
-use crate::objets::carte::{Blason, Bourse, Carte, EmplacementCarte, EstBourse, Origine};
+use crate::objets::carte::{Blason, Bourse, Carte, EmplacementCarte, Origine};
 
 pub struct Cour {
     grille: [[EmplacementCarte; 5]; 5],
@@ -78,7 +78,7 @@ impl Cour {
             for colonne in self.grille.iter_mut() {
                 for emplacement in colonne {
                     if let EmplacementCarte::Occupe(carte) = emplacement {
-                        if let EstBourse::Oui(bourse) = carte.est_bourse_mut() {
+                        if let Some(bourse) = carte.est_bourse_mut() {
                             if (bourse.argent_manquant() * bourse.gain_par_or()) > max_or {
                                 max_or = bourse.argent_manquant() * bourse.gain_par_or();
                                 meilleur_bourse = bourse;
@@ -193,7 +193,7 @@ impl Cour {
         for colonne in self.grille.iter() {
             for emplacement in colonne.iter() {
                 if let EmplacementCarte::Occupe(carte) = emplacement {
-                    if let EstBourse::Oui(_) = carte.est_bourse() {
+                    if let Some(_) = carte.est_bourse() {
                         nbr += 1;
                     }
                 }
@@ -280,7 +280,7 @@ impl Cour {
 mod tests {
     #[allow(unused_imports)]
     use crate::objets::{
-        carte::{Blason, Carte, EmplacementCarte, EstBourse, Origine},
+        carte::{Blason, Carte, EmplacementCarte, Origine},
         cour::Cour,
     };
 
@@ -353,7 +353,7 @@ mod tests {
         };
         cour.remplir_meilleur_bourse();
         if let EmplacementCarte::Occupe(carte) = &cour.grille[0][2] {
-            if let EstBourse::Oui(bourse) = carte.est_bourse() {
+            if let Some(bourse) = carte.est_bourse() {
                 assert_eq!(bourse.argent_manquant(), 0)
             }
         }

@@ -7,9 +7,7 @@
     "blason2": "Erudit",
     "deplace_messager": false,
     "bourse": {
-      "Oui": {
-        "max": 8
-      }
+      "max": 8
     }
   },
   {
@@ -20,9 +18,7 @@
     "blason2": "Noble",
     "deplace_messager": false,
     "bourse": {
-      "Oui": {
-        "max": 5
-      }
+      "max": 5
     }
   },
   {
@@ -33,9 +29,7 @@
     "blason2": "Vide",
     "deplace_messager": false,
     "bourse": {
-      "Oui": {
-        "max": 3
-      }
+      "max": 3
     }
   },
   {

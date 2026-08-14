@@ -7,9 +7,7 @@
     "blason2": "Religieux",
     "deplace_messager": true,
     "bourse": {
-      "Oui": {
-        "max": 4
-      }
+      "max": 4
     }
   },
   {
@@ -18,8 +16,7 @@
     "prix": 3,
     "blason1": "Artisan",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Tailleuse de pierre",
@@ -27,8 +24,7 @@
     "prix": 3,
     "blason1": "Artisan",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Barbare",
@@ -36,8 +32,7 @@
     "prix": 2,
     "blason1": "Militaire",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Artificier",
@@ -45,8 +40,7 @@
     "prix": 2,
     "blason1": "Militaire",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Écuyer",
@@ -54,8 +48,7 @@
     "prix": 0,
     "blason1": "Militaire",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Épicière",
@@ -63,8 +56,7 @@
     "prix": 0,
     "blason1": "Artisan",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Mendiante",
@@ -72,8 +64,7 @@
     "prix": 0,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Bûcheron",
@@ -81,8 +72,7 @@
     "prix": 0,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Charpentier",
@@ -90,8 +80,7 @@
     "prix": 0,
     "blason1": "Artisan",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Inventeur",
@@ -99,8 +88,7 @@
     "prix": 2,
     "blason1": "Erudit",
     "blason2": "Erudit",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Boulangère",
@@ -108,8 +96,7 @@
     "prix": 0,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Usurpateur",
@@ -117,8 +104,7 @@
     "prix": 5,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Serrurier",
@@ -126,8 +112,7 @@
     "prix": 4,
     "blason1": "Artisan",
     "blason2": "Paysan",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Bâtard",
@@ -135,8 +120,7 @@
     "prix": 4,
     "blason1": "Noble",
     "blason2": "Paysan",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Moine",
@@ -144,8 +128,7 @@
     "prix": 4,
     "blason1": "Religieux",
     "blason2": "Paysan",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Forgeronne",
@@ -153,8 +136,7 @@
     "prix": 5,
     "blason1": "Militaire",
     "blason2": "Artisan",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Mercenaire",
@@ -162,8 +144,7 @@
     "prix": 6,
     "blason1": "Militaire",
     "blason2": "Paysan",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Vigneron",
@@ -171,8 +152,7 @@
     "prix": 2,
     "blason1": "Erudit",
     "blason2": "Paysan",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Pêcheur",
@@ -180,8 +160,7 @@
     "prix": 2,
     "blason1": "Paysan",
     "blason2": "Paysan",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Sorcière",
@@ -189,8 +168,7 @@
     "prix": 4,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Philosophe",
@@ -198,8 +176,7 @@
     "prix": 2,
     "blason1": "Erudit",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Armurière",
@@ -207,8 +184,7 @@
     "prix": 3,
     "blason1": "Artisan",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Milicien",
@@ -216,8 +192,7 @@
     "prix": 2,
     "blason1": "Militaire",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Espion",
@@ -225,8 +200,7 @@
     "prix": 4,
     "blason1": "Erudit",
     "blason2": "Militaire",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Bergère",
@@ -234,8 +208,7 @@
     "prix": 5,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Agricultrice",
@@ -243,8 +216,7 @@
     "prix": 5,
     "blason1": "Paysan",
     "blason2": "Paysan",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Révolutionnaire",
@@ -252,8 +224,7 @@
     "prix": 4,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Boureau",
@@ -261,8 +232,7 @@
     "prix": 0,
     "blason1": "Militaire",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Voyageuse",
@@ -270,8 +240,7 @@
     "prix": 0,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Médecin",
@@ -279,8 +248,7 @@
     "prix": 5,
     "blason1": "Erudit",
     "blason2": "Vide",
-    "deplace_messager": true,
-    "bourse": "Non"
+    "deplace_messager": true
   },
   {
     "nom": "Brigand",
@@ -288,8 +256,7 @@
     "prix": 7,
     "blason1": "Paysan",
     "blason2": "Vide",
-    "deplace_messager": false,
-    "bourse": "Non"
+    "deplace_messager": false
   },
   {
     "nom": "Maître d'armes",
@@ -299,9 +266,7 @@
     "blason2": "Militaire",
     "deplace_messager": false,
     "bourse": {
-      "Oui": {
-        "max": 4
-      }
+      "max": 4
     }
   },
   {
@@ -312,9 +277,7 @@
     "blason2": "Artisan",
     "deplace_messager": true,
     "bourse": {
-      "Oui": {
-        "max": 4
-      }
+      "max": 4
     }
   },
   {
@@ -325,9 +288,7 @@
     "blason2": "Artisan",
     "deplace_messager": true,
     "bourse": {
-      "Oui": {
-        "max": 7
-      }
+      "max": 7
     }
   },
   {
@@ -338,9 +299,7 @@
     "blason2": "Vide",
     "deplace_messager": false,
     "bourse": {
-      "Oui": {
-        "max": 6
-      }
+      "max": 6
     }
   },
   {
@@ -351,9 +310,7 @@
     "blason2": "Vide",
     "deplace_messager": false,
     "bourse": {
-      "Oui": {
-        "max": 9
-      }
+      "max": 9
     }
   },
   {
@@ -364,9 +321,7 @@
     "blason2": "Vide",
     "deplace_messager": true,
     "bourse": {
-      "Oui": {
-        "max": 5
-      }
+      "max": 5
     }
   },
   {
@@ -377,9 +332,7 @@
     "blason2": "Vide",
     "deplace_messager": true,
     "bourse": {
-      "Oui": {
-        "max": 5
-      }
+      "max": 5
     }
   }
 ]
