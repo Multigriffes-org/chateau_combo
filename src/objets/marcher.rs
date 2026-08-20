@@ -1,4 +1,3 @@
-#![allow(dead_code)]
 use fastrand;
 
 use crate::objets::carte::{Carte, EmplacementCarte};

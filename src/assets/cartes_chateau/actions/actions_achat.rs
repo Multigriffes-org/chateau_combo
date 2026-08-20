@@ -1,50 +1,49 @@
-#![allow(dead_code)]
 use crate::objets::{
     carte::{Blason, EmplacementCarte},
-    other::Partie,
+    partie::Partie,
 };
 
-fn baron(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn baron(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_chateau();
         joueur.ajouter_reduction_village();
     }
 }
 
-fn chanceliere(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn chanceliere(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_type(Blason::Erudit);
         joueur.ajouter_clef(nbr);
     }
 }
 
-fn scribe(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn scribe(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_type(Blason::Religieux);
         joueur.ajouter_or(nbr);
     }
 }
 
-fn veilleur(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn veilleur(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_type(Blason::Militaire);
         joueur.ajouter_clef(nbr);
     }
 }
 
-fn astronome(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn astronome(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_chateau();
     }
 }
 
-fn capitaine(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn capitaine(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_village();
     }
 }
 
-fn son_altesse(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn son_altesse(partie: &mut Partie, nom_joueur: &str) {
     for (key, joueur) in partie.joueurs().iter_mut() {
         if key != nom_joueur {
             joueur.ajouter_or(1);
@@ -52,13 +51,13 @@ fn son_altesse(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     }
 }
 
-fn juge(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn juge(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_clef(2);
     }
 }
 
-fn banquiere_1(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn banquiere_1(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         for colonne in joueur.cour_mut().iter_mut() {
             for emplacement in colonne.iter_mut() {
@@ -72,39 +71,39 @@ fn banquiere_1(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     }
 }
 
-fn banquiere_2(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn banquiere_2(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_clef(3);
     }
 }
 
-fn garde_royal(partie: &mut Partie, _: (u8, u8), _: &str, _: &str) {
+fn garde_royal(partie: &mut Partie) {
     for joueur in partie.joueurs().values_mut() {
         joueur.ajouter_clef(1);
     }
 }
 
-fn professeur(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn professeur(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_different();
         joueur.ajouter_or(nbr);
     }
 }
 
-fn nonne(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn nonne(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_carte_chateau();
         joueur.ajouter_or(nbr);
     }
 }
 
-fn mere_superieure(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn mere_superieure(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_clef(4);
     }
 }
 
-fn mecene(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn mecene(partie: &mut Partie, nom_joueur: &str) {
     for (key, joueur) in partie.joueurs().iter_mut() {
         if key != nom_joueur {
             joueur.ajouter_or(2);
@@ -112,7 +111,7 @@ fn mecene(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     }
 }
 
-fn sa_saintete(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn sa_saintete(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_clef(3);
     }
@@ -123,34 +122,34 @@ fn sa_saintete(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     }
 }
 
-fn preteur_sur_gages(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn preteur_sur_gages(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_carte_prix(2);
         joueur.ajouter_or(nbr);
     }
 }
 
-fn pelerin(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn pelerin(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_village();
     }
 }
 
-fn alchimiste(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn alchimiste(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_chateau();
         joueur.ajouter_reduction_village();
     }
 }
 
-fn bouffon(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn bouffon(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_type(Blason::Noble);
         joueur.ajouter_or(nbr * 2);
     }
 }
 
-fn souffleur_de_verre(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn souffleur_de_verre(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let mut nbr = joueur.cour().nbr_blason_type(Blason::Religieux);
         nbr += joueur.cour().nbr_blason_type(Blason::Artisan);
@@ -158,7 +157,7 @@ fn souffleur_de_verre(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &st
     }
 }
 
-fn officier(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn officier(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let mut nbr = joueur.cour().nbr_blason_type(Blason::Noble);
         nbr += joueur.cour().nbr_blason_type(Blason::Militaire);
@@ -166,54 +165,54 @@ fn officier(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     }
 }
 
-fn generale(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn generale(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_different();
         joueur.ajouter_clef(nbr);
     }
 }
 
-fn chevaleresse(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn chevaleresse(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_carte_chateau();
         joueur.ajouter_or(nbr);
     }
 }
 
-fn aumonier(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn aumonier(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_simple();
         joueur.ajouter_or(nbr);
     }
 }
 
-fn architecte(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn architecte(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_village();
     }
 }
 
-fn devot(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn devot(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_vide();
         joueur.ajouter_or(nbr);
     }
 }
 
-fn princesse(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn princesse(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_chateau();
     }
 }
 
-fn orfevre(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn orfevre(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_double();
         joueur.ajouter_clef(nbr);
     }
 }
 
-fn doyenne(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn doyenne(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         for colonne in joueur.cour_mut().iter_mut() {
             for emplacement in colonne.iter_mut() {
@@ -227,27 +226,27 @@ fn doyenne(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
     }
 }
 
-fn duchesse(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn duchesse(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_clef(2);
     }
 }
 
-fn prince(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn prince(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_type(Blason::Noble);
         joueur.ajouter_or(nbr);
     }
 }
 
-fn cardinale(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn cardinale(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_carte_chateau();
         joueur.ajouter_clef(nbr);
     }
 }
 
-fn templier(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_choisi: &str) {
+fn templier(partie: &mut Partie, nom_joueur: &str, nom_joueur_choisi: &str) {
     if nom_joueur != nom_joueur_choisi {
         let mut nbr = 0;
         if let Some(joueur_choisi) = partie.joueurs().get(nom_joueur_choisi) {
@@ -261,33 +260,33 @@ fn templier(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, nom_joueur_chois
     }
 }
 
-fn sa_majeste_la_reine(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn sa_majeste_la_reine(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         let nbr = joueur.cour().nbr_blason_type(Blason::Noble);
         joueur.ajouter_clef(nbr);
     }
 }
 
-fn chatelaine(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn chatelaine(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_chateau();
     }
 }
 
-fn apothicaire(partie: &mut Partie, _: (u8, u8), nom_joueur: &str, _: &str) {
+fn apothicaire(partie: &mut Partie, nom_joueur: &str) {
     if let Some(joueur) = partie.joueurs().get_mut(nom_joueur) {
         joueur.ajouter_reduction_chateau();
     }
 }
 
-fn intendant(partie: &mut Partie, _: (u8, u8), nom_joueur: String, _: String) {
+fn intendant(partie: &mut Partie, nom_joueur: String, _: String) {
     if let Some(joueur) = partie.joueurs().get_mut(&nom_joueur) {
         joueur.cour_mut().remplir_meilleur_bourse();
         joueur.cour_mut().remplir_meilleur_bourse();
     }
 }
 
-fn fossoyeur(partie: &mut Partie, _: (u8, u8), nom_joueur: String, indice: u8) {
+fn fossoyeur(partie: &mut Partie, nom_joueur: String, indice: u8) {
     let mut nbr = 0;
     if let Ok(prix_carte_defaussee) = partie.marcher_village().defausser_cartes_specifique(indice) {
         nbr = prix_carte_defaussee;
@@ -297,7 +296,7 @@ fn fossoyeur(partie: &mut Partie, _: (u8, u8), nom_joueur: String, indice: u8) {
     }
 }
 
-fn maitre_de_guilde(partie: &mut Partie, _: (u8, u8), nom_joueur: String, indice: u8) {
+fn maitre_de_guilde(partie: &mut Partie, nom_joueur: String, indice: u8) {
     let mut nbr = 0;
     if let Ok(prix_carte_defaussee) = partie.marcher_village().defausser_cartes_specifique(indice) {
         nbr = prix_carte_defaussee;

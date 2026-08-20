@@ -1,4 +1,3 @@
-#![allow(dead_code)]
 use std::slice::{Iter, IterMut};
 
 use crate::objets::carte::{Blason, Bourse, Carte, EmplacementCarte, Origine};
@@ -231,6 +230,7 @@ impl Cour {
     fn inserer_carte(&mut self, carte: Carte, emplacement: (u8, u8)) -> Result<bool, &str> {
         let (x, y) = emplacement;
         if self.emplacement_vide >= 9 {
+            // Première carte
             self.grille[4][4] = EmplacementCarte::Occupe(carte);
             self.emplacement_vide = self.emplacement_vide.saturating_sub(1);
             Result::Ok(true)
@@ -245,11 +245,11 @@ impl Cour {
         }
         //
         else if self.est_vide((x.saturating_sub(1), y))
-            || self.est_vide((x, y.saturating_sub(1)))
-            || self.est_vide((x.saturating_add(1), y))
-            || self.est_vide((x, y.saturating_add(1)))
+            && self.est_vide((x, y.saturating_sub(1)))
+            && self.est_vide((x.saturating_add(1), y))
+            && self.est_vide((x, y.saturating_add(1)))
         {
-            Result::Err("Pas de case pleine adjacente")
+            Result::Err("Pas de case occupé adjacente")
         }
         //
         else if x > self.max_x || x < self.min_x || y > self.max_y || y < self.min_y {

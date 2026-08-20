@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use crate::objets::cour::Cour;
 
 pub struct Joueur {
