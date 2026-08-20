@@ -37,7 +37,7 @@ impl Bourse {
     fn default_gain_par_or() -> u8 {
         2
     }
-    pub fn nouvelle_bourse(max: u8) -> Bourse {
+    pub fn nouvelle(max: u8) -> Bourse {
         Bourse {
             stock: 0,
             max,
@@ -72,7 +72,7 @@ pub struct Carte {
 }
 
 impl Carte {
-    fn nouvelles_cartes_json(path: &str) -> Result<Vec<Carte>, &str> {
+    pub fn nouvelles_from_json(path: &str) -> Result<Vec<Carte>, &str> {
         if let Ok(contenu) = fs::read_to_string(path) {
             match serde_json::from_str(contenu.as_str()) {
                 Ok(list) => Ok(list),
@@ -85,7 +85,7 @@ impl Carte {
             Err("Impossible de lire le fichier")
         }
     }
-    pub fn nouvelle_carte(
+    pub fn nouvelle(
         nom: &str,
         origine: Origine,
         prix: u8,
@@ -103,7 +103,7 @@ impl Carte {
             bourse: None,
         }
     }
-    pub fn nouvelle_carte_bourse(
+    pub fn nouvelle_avec_bourse(
         nom: &str,
         origine: Origine,
         prix: u8,
@@ -119,7 +119,7 @@ impl Carte {
             blason1,
             blason2,
             deplace_messager,
-            bourse: Some(Bourse::nouvelle_bourse(bourse_max)),
+            bourse: Some(Bourse::nouvelle(bourse_max)),
         }
     }
     pub fn print(&self) {
@@ -165,13 +165,13 @@ pub enum EmplacementCarte {
 
 mod tests {
     #[allow(unused_imports)]
-    use crate::objets::carte::{Blason, Carte, Origine};
+    use crate::domains::carte::{Blason, Carte, Origine};
     #[allow(unused_imports)]
     use std::fs;
 
     #[test]
     fn test_json() {
-        let exemple_vec = Vec::from([Carte::nouvelle_carte_bourse(
+        let exemple_vec = Vec::from([Carte::nouvelle_avec_bourse(
             "Test",
             Origine::Chateau,
             6,
@@ -185,9 +185,9 @@ mod tests {
             serde_json::to_string_pretty(&exemple_vec).unwrap(),
         );
         let deserialized_village =
-            Carte::nouvelles_cartes_json("src/assets/cartes_village/cartes.json").unwrap();
+            Carte::nouvelles_from_json("src/assets/cartes_village/cartes.json").unwrap();
         let deserialized_chateau =
-            Carte::nouvelles_cartes_json("src/assets/cartes_chateau/cartes.json").unwrap();
+            Carte::nouvelles_from_json("src/assets/cartes_chateau/cartes.json").unwrap();
         assert_eq!(39, deserialized_village.len());
         assert_eq!(39, deserialized_chateau.len());
 

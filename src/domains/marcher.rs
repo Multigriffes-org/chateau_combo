@@ -1,6 +1,6 @@
 use fastrand;
 
-use crate::objets::carte::{Carte, EmplacementCarte};
+use crate::domains::carte::{Carte, EmplacementCarte};
 
 pub struct Marcher {
     pioche: Pioche,
@@ -10,7 +10,7 @@ pub struct Marcher {
 }
 
 impl Marcher {
-    fn nouveau_marcher(contenu_pioche: Vec<Carte>) -> Marcher {
+    pub fn nouveau(contenu_pioche: Vec<Carte>) -> Marcher {
         let pioche = Pioche::nouvelle_pioche(contenu_pioche);
         let mut marcher = Marcher {
             pioche,

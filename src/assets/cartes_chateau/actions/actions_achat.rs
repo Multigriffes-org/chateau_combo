@@ -1,4 +1,4 @@
-use crate::objets::{
+use crate::domains::{
     carte::{Blason, EmplacementCarte},
     partie::Partie,
 };

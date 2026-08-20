@@ -1,6 +1,6 @@
 use std::slice::{Iter, IterMut};
 
-use crate::objets::carte::{Blason, Bourse, Carte, EmplacementCarte, Origine};
+use crate::domains::carte::{Blason, Bourse, Carte, EmplacementCarte, Origine};
 
 pub struct Cour {
     grille: [[EmplacementCarte; 5]; 5],
@@ -15,10 +15,10 @@ impl Cour {
     pub fn iter_mut(&mut self) -> IterMut<'_, [EmplacementCarte; 5]> {
         self.grille.iter_mut()
     }
-    fn iter(&mut self) -> Iter<'_, [EmplacementCarte; 5]> {
+    pub fn iter(&mut self) -> Iter<'_, [EmplacementCarte; 5]> {
         self.grille.iter()
     }
-    fn nouvelle_cour() -> Cour {
+    pub fn nouvelle_cour() -> Cour {
         Cour {
             grille: [
                 [
@@ -72,7 +72,7 @@ impl Cour {
     }
     pub fn remplir_meilleur_bourse(&mut self) {
         if self.nbr_carte_bourse() != 0 {
-            let mut meilleur_bourse: &mut Bourse = &mut Bourse::nouvelle_bourse(0);
+            let mut meilleur_bourse: &mut Bourse = &mut Bourse::nouvelle(0);
             let mut max_or = 0;
             for colonne in self.grille.iter_mut() {
                 for emplacement in colonne {
@@ -279,7 +279,7 @@ impl Cour {
 
 mod tests {
     #[allow(unused_imports)]
-    use crate::objets::{
+    use crate::domains::{
         carte::{Blason, Carte, EmplacementCarte, Origine},
         cour::Cour,
     };
@@ -298,7 +298,7 @@ mod tests {
                     EmplacementCarte::Vide,
                     EmplacementCarte::Vide,
                     EmplacementCarte::Vide,
-                    EmplacementCarte::Occupe(Carte::nouvelle_carte_bourse(
+                    EmplacementCarte::Occupe(Carte::nouvelle_avec_bourse(
                         "test_bourse",
                         Origine::Chateau,
                         8,
@@ -307,7 +307,7 @@ mod tests {
                         true,
                         7,
                     )),
-                    EmplacementCarte::Occupe(Carte::nouvelle_carte(
+                    EmplacementCarte::Occupe(Carte::nouvelle(
                         "hihi",
                         Origine::Chateau,
                         5,

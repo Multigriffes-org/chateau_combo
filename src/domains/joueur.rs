@@ -1,4 +1,4 @@
-use crate::objets::cour::Cour;
+use crate::domains::cour::Cour;
 
 pub struct Joueur {
     nom: String,
@@ -11,6 +11,18 @@ pub struct Joueur {
 }
 
 impl Joueur {
+    pub fn nouveau(nom: String) -> Joueur {
+        let cour = Cour::nouvelle_cour();
+        Joueur {
+            nom,
+            clef: 2,
+            or: 15,
+            points: 0,
+            cour,
+            reduction_chateau: 0,
+            reduction_village: 0,
+        }
+    }
     pub fn cour_mut(&mut self) -> &mut Cour {
         &mut self.cour
     }
