@@ -10,6 +10,31 @@ pub struct Partie {
     marcher_chateau: Marcher,
 }
 
+#[cfg(test)]
+mod tests {
+    use super::{Erreur, Partie};
+
+    #[test]
+    fn nouvelle_retourne_erreur_si_moins_de_deux_joueurs() {
+        let noms = vec!["alice".to_string()];
+
+        let partie = Partie::nouvelle(&noms);
+
+        assert!(matches!(partie, Err(Erreur::NotEnoughPlayer)));
+    }
+
+    #[test]
+    fn nouvelle_initialise_les_joueurs_attendus() {
+        let noms = vec!["alice".to_string(), "bob".to_string()];
+        let mut partie = Partie::nouvelle(&noms).unwrap();
+
+        assert_eq!(partie.nbr_joueurs(), 2);
+        assert_eq!(partie.joueurs().len(), 2);
+        assert!(partie.joueurs().contains_key("alice"));
+        assert!(partie.joueurs().contains_key("bob"));
+    }
+}
+
 pub enum Erreur {
     NotEnoughPlayer,
 }
