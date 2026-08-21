@@ -2,6 +2,12 @@ use fastrand;
 
 use crate::domains::carte::{Carte, EmplacementCarte};
 
+pub enum Erreur {
+    NoCard,
+    OutOfRange,
+    NonFullMarket,
+}
+
 pub struct Marcher {
     pioche: Pioche,
     defausse: Defausse,
@@ -28,7 +34,7 @@ impl Marcher {
     fn disponible(&self) -> bool {
         self.disponible
     }
-    fn acheter(&mut self, indice: u8) -> Result<Carte, &str> {
+    fn acheter(&mut self, indice: u8) -> Result<Carte, Erreur> {
         match self.contenu.get_mut(indice as usize) {
             Some(emplacement) => {
                 if let EmplacementCarte::Occupe(carte) = emplacement {
@@ -37,14 +43,14 @@ impl Marcher {
                     self.reaprovisionner();
                     Result::Ok(carte_acheter)
                 } else {
-                    Err("Il n'y a pas de carte")
+                    Err(Erreur::NoCard)
                 }
             }
-            None => Err("Indice trop grand"),
+            None => Err(Erreur::OutOfRange),
         }
     }
 
-    pub fn defausser_cartes_specifique(&mut self, indice: u8) -> Result<u8, &str> {
+    pub fn defausser_cartes_specifique(&mut self, indice: u8) -> Result<u8, Erreur> {
         match self.contenu.get_mut(indice as usize) {
             Some(emplacement) => {
                 if let EmplacementCarte::Occupe(carte) = emplacement {
@@ -54,10 +60,10 @@ impl Marcher {
                     self.reaprovisionner();
                     Ok(prix)
                 } else {
-                    Err("Il n'y a pas de carte")
+                    Err(Erreur::NoCard)
                 }
             }
-            None => Err("Indice trop grand"),
+            None => Err(Erreur::OutOfRange),
         }
     }
 
@@ -84,7 +90,7 @@ impl Marcher {
         }
     }
 
-    fn prix(&self) -> Result<[u8; 3], &str> {
+    fn prix(&self) -> Result<[u8; 3], Erreur> {
         if let [
             EmplacementCarte::Occupe(carte1),
             EmplacementCarte::Occupe(carte2),
@@ -93,7 +99,7 @@ impl Marcher {
         {
             Result::Ok([carte1.prix(), carte2.prix(), carte3.prix()])
         } else {
-            Result::Err("Le marcher n'est pas plein")
+            Result::Err(Erreur::NonFullMarket)
         }
     }
 
@@ -125,9 +131,9 @@ impl Pioche {
     fn taille(&self) -> usize {
         self.contenu.len()
     }
-    fn tirer(&mut self) -> Result<Carte, &str> {
+    fn tirer(&mut self) -> Result<Carte, Erreur> {
         if self.contenu.len() < 1 {
-            Result::Err("Pioche vide")
+            Result::Err(Erreur::NoCard)
         } else {
             let random_number = fastrand::usize(..self.contenu.len());
             Result::Ok(self.contenu.swap_remove(random_number))

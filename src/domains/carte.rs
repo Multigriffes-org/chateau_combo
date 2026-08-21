@@ -1,6 +1,12 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
 
+#[derive(Debug)]
+pub enum Erreur {
+    SerdeParsError,
+    UnreadableFile,
+}
+
 #[derive(PartialEq, Clone, Debug, Deserialize, Serialize)]
 pub enum Origine {
     Chateau,
@@ -72,17 +78,17 @@ pub struct Carte {
 }
 
 impl Carte {
-    pub fn nouvelles_from_json(path: &str) -> Result<Vec<Carte>, &str> {
+    pub fn nouvelles_from_json(path: &str) -> Result<Vec<Carte>, Erreur> {
         if let Ok(contenu) = fs::read_to_string(path) {
             match serde_json::from_str(contenu.as_str()) {
                 Ok(list) => Ok(list),
                 Err(erreur) => {
                     eprintln!("{:?}", erreur);
-                    Err("Json invalide")
+                    Err(Erreur::SerdeParsError)
                 }
             }
         } else {
-            Err("Impossible de lire le fichier")
+            Err(Erreur::UnreadableFile)
         }
     }
     pub fn nouvelle(

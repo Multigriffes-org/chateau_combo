@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
-use crate::domains::{joueur::Joueur, marcher::Marcher};
+use crate::domains::joueur::Joueur;
+use crate::domains::marcher::Marcher;
 
 pub struct Partie {
     nbr_joueurs: u8,
@@ -9,11 +10,15 @@ pub struct Partie {
     marcher_chateau: Marcher,
 }
 
+pub enum Erreur {
+    NotEnoughPlayer,
+}
+
 impl Partie {
-    pub fn nouvelle(nom_joueurs: &Vec<String>) -> Result<Partie, &str> {
+    pub fn nouvelle(nom_joueurs: &Vec<String>) -> Result<Partie, Erreur> {
         let nbr_joueurs = nom_joueurs.len() as u8;
         if nbr_joueurs < 2 {
-            Err("Pas assez de joueurs")
+            Err(Erreur::NotEnoughPlayer)
         } else {
             let carte_village = crate::assets::cartes_village::cartes().unwrap();
             let carte_chateau = crate::assets::cartes_chateau::cartes().unwrap();

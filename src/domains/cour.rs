@@ -2,6 +2,14 @@ use std::slice::{Iter, IterMut};
 
 use crate::domains::carte::{Blason, Bourse, Carte, EmplacementCarte, Origine};
 
+pub enum Erreur {
+    CourtFull,
+    OutOfRange5x5,
+    OutOfRange3x3,
+    OccupiedSpot,
+    NoAdjacentOccupiedSpot,
+}
+
 pub struct Cour {
     grille: [[EmplacementCarte; 5]; 5],
     emplacement_vide: u8,
@@ -227,7 +235,7 @@ impl Cour {
             },
         }
     }
-    fn inserer_carte(&mut self, carte: Carte, emplacement: (u8, u8)) -> Result<bool, &str> {
+    fn inserer_carte(&mut self, carte: Carte, emplacement: (u8, u8)) -> Result<bool, Erreur> {
         let (x, y) = emplacement;
         if self.emplacement_vide >= 9 {
             // Première carte
@@ -235,13 +243,13 @@ impl Cour {
             self.emplacement_vide = self.emplacement_vide.saturating_sub(1);
             Result::Ok(true)
         } else if self.emplacement_vide == 0 {
-            Result::Err("Plus de place dans la cour")
+            Result::Err(Erreur::CourtFull)
         } else if x > 4 || y > 4 {
-            Result::Err("Hors de la grile 5x5")
+            Result::Err(Erreur::OutOfRange5x5)
         }
         //
         else if self.est_occupe((x, y)) {
-            Result::Err("Case déjà occupée")
+            Result::Err(Erreur::OccupiedSpot)
         }
         //
         else if self.est_vide((x.saturating_sub(1), y))
@@ -249,11 +257,11 @@ impl Cour {
             && self.est_vide((x.saturating_add(1), y))
             && self.est_vide((x, y.saturating_add(1)))
         {
-            Result::Err("Pas de case occupé adjacente")
+            Result::Err(Erreur::NoAdjacentOccupiedSpot)
         }
         //
         else if x > self.max_x || x < self.min_x || y > self.max_y || y < self.min_y {
-            Result::Err("Hors de la grille 3x3")
+            Result::Err(Erreur::OutOfRange3x3)
         }
         //
         else {
