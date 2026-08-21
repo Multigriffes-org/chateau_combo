@@ -12,7 +12,7 @@ pub struct Joueur {
 
 impl Joueur {
     pub fn nouveau(nom: String) -> Joueur {
-        let cour = Cour::nouvelle_cour();
+        let cour = Cour::nouvelle();
         Joueur {
             nom,
             clef: 2,

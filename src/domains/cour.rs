@@ -2,6 +2,7 @@ use std::slice::{Iter, IterMut};
 
 use crate::domains::carte::{Blason, Bourse, Carte, EmplacementCarte, Origine};
 
+#[derive(PartialEq, Debug)]
 pub enum Erreur {
     CourtFull,
     OutOfRange5x5,
@@ -26,7 +27,7 @@ impl Cour {
     pub fn iter(&mut self) -> Iter<'_, [EmplacementCarte; 5]> {
         self.grille.iter()
     }
-    pub fn nouvelle_cour() -> Cour {
+    pub fn nouvelle() -> Cour {
         Cour {
             grille: [
                 [
@@ -295,7 +296,7 @@ mod tests {
 
     #[test]
     fn test_remplir_meilleur_bourse_si_pas_de_bourse() {
-        let mut cour = Cour::nouvelle_cour();
+        let mut cour = Cour::nouvelle();
         cour.remplir_meilleur_bourse();
     }
 
@@ -370,14 +371,14 @@ mod tests {
 
     #[test]
     fn test_nouvelle_cour_compteurs_initiaux() {
-        let cour = Cour::nouvelle_cour();
+        let cour = Cour::nouvelle();
         assert_eq!(cour.nbr_vide(), 9);
         assert_eq!(cour.nbr_occupe(), 0);
     }
 
     #[test]
     fn test_compteurs_cartes_et_blasons() {
-        let mut cour = Cour::nouvelle_cour();
+        let mut cour = Cour::nouvelle();
         cour.grille[0][0] = EmplacementCarte::Occupe(Carte::nouvelle(
             "village_simple",
             Origine::Village,

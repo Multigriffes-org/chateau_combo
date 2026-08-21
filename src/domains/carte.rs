@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum Erreur {
     SerdeParsError,
     UnreadableFile,
@@ -23,12 +23,6 @@ pub enum Blason {
     Artisan,
     Paysan,
 }
-
-//impl u8 {
-//    fn default_bourse() -> u8 {
-//        2
-//    }
-//}
 
 #[derive(Clone, PartialEq, Deserialize, Serialize, Debug)]
 pub struct Bourse {
@@ -161,7 +155,7 @@ impl Carte {
     }
 }
 
-#[derive(PartialEq)]
+#[derive(PartialEq, Debug)]
 pub enum EmplacementCarte {
     Vide,
     VillageRetourne,
@@ -171,9 +165,7 @@ pub enum EmplacementCarte {
 
 #[cfg(test)]
 mod tests {
-    #[allow(unused_imports)]
     use crate::domains::carte::{Blason, Carte, Origine};
-    #[allow(unused_imports)]
     use std::fs;
 
     #[test]
@@ -211,7 +203,7 @@ mod tests {
     #[test]
     fn test_nouvelles_from_json_fichier_introuvable() {
         let cartes = Carte::nouvelles_from_json("src/assets/introuvable.json");
-        assert!(matches!(cartes, Err(crate::domains::carte::Erreur::UnreadableFile)));
+        assert_eq!(cartes, Err(crate::domains::carte::Erreur::UnreadableFile));
     }
 
     #[test]
