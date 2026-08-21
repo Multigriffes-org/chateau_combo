@@ -203,7 +203,7 @@ mod tests {
 
         assert!(matches!(prix, Ok(4)));
         assert_eq!(marcher.defausse.taille(), 1);
-        assert_eq!(marcher.contenu[0], EmplacementCarte::Vide);
+        assert!(matches!(marcher.contenu[0], EmplacementCarte::Vide));
     }
 
     #[test]
