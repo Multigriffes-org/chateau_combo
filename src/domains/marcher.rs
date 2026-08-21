@@ -163,3 +163,53 @@ impl Defausse {
         self.contenu.push(carte);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::domains::carte::{Blason, Carte, EmplacementCarte, Origine};
+    use crate::domains::marcher::{Defausse, Erreur, Marcher, Pioche};
+
+    fn carte_test(prix: u8) -> Carte {
+        Carte::nouvelle("test", Origine::Village, prix, Blason::Artisan, Blason::Vide, false)
+    }
+
+    #[test]
+    fn test_nouveau_marche_vide_devient_indisponible() {
+        let marcher = Marcher::nouveau(Vec::new());
+        assert!(!marcher.disponible());
+    }
+
+    #[test]
+    fn test_prix_retourne_erreur_si_marche_non_complet() {
+        let marcher = Marcher::nouveau(vec![carte_test(3)]);
+        assert!(matches!(marcher.prix(), Err(Erreur::NonFullMarket)));
+    }
+
+    #[test]
+    fn test_defausser_cartes_specifique_retourne_prix() {
+        let carte = carte_test(4);
+        let mut marcher = Marcher {
+            pioche: Pioche::nouvelle_pioche(Vec::new()),
+            defausse: Defausse::nouvelle_defausse(),
+            contenu: [
+                EmplacementCarte::Occupe(carte.clone()),
+                EmplacementCarte::Vide,
+                EmplacementCarte::Vide,
+            ],
+            disponible: true,
+        };
+
+        let prix = marcher.defausser_cartes_specifique(0);
+
+        assert!(matches!(prix, Ok(4)));
+        assert_eq!(marcher.defausse.taille(), 1);
+        assert_eq!(marcher.contenu[0], EmplacementCarte::Vide);
+    }
+
+    #[test]
+    fn test_defausser_cartes_specifique_hors_limite() {
+        let mut marcher = Marcher::nouveau(vec![carte_test(2), carte_test(3), carte_test(4)]);
+        let resultat = marcher.defausser_cartes_specifique(3);
+        assert!(matches!(resultat, Err(Erreur::OutOfRange)));
+    }
+}

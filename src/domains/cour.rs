@@ -285,6 +285,7 @@ impl Cour {
     }
 }
 
+#[cfg(test)]
 mod tests {
     #[allow(unused_imports)]
     use crate::domains::{
@@ -365,5 +366,40 @@ mod tests {
                 assert_eq!(bourse.argent_manquant(), 0)
             }
         }
+    }
+
+    #[test]
+    fn test_nouvelle_cour_compteurs_initiaux() {
+        let cour = Cour::nouvelle_cour();
+        assert_eq!(cour.nbr_vide(), 9);
+        assert_eq!(cour.nbr_occupe(), 0);
+    }
+
+    #[test]
+    fn test_compteurs_cartes_et_blasons() {
+        let mut cour = Cour::nouvelle_cour();
+        cour.grille[0][0] = EmplacementCarte::Occupe(Carte::nouvelle(
+            "village_simple",
+            Origine::Village,
+            2,
+            Blason::Artisan,
+            Blason::Vide,
+            false,
+        ));
+        cour.grille[0][1] = EmplacementCarte::Occupe(Carte::nouvelle(
+            "chateau_double",
+            Origine::Chateau,
+            5,
+            Blason::Artisan,
+            Blason::Militaire,
+            false,
+        ));
+
+        assert_eq!(cour.nbr_carte_village(), 1);
+        assert_eq!(cour.nbr_carte_chateau(), 1);
+        assert_eq!(cour.nbr_carte_prix(2), 1);
+        assert_eq!(cour.nbr_blason_simple(), 1);
+        assert_eq!(cour.nbr_blason_double(), 1);
+        assert_eq!(cour.nbr_blason_type(Blason::Artisan), 2);
     }
 }
