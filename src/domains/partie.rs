@@ -26,7 +26,10 @@ mod tests {
     #[test]
     fn nouvelle_initialise_les_joueurs_attendus() {
         let noms = vec!["alice".to_string(), "bob".to_string()];
-        let mut partie = Partie::nouvelle(&noms).unwrap();
+        let mut partie = match Partie::nouvelle(&noms) {
+            Ok(partie) => partie,
+            Err(_) => panic!("la creation de partie aurait du reussir"),
+        };
 
         assert_eq!(partie.nbr_joueurs(), 2);
         assert_eq!(partie.joueurs().len(), 2);
