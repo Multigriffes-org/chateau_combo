@@ -12,7 +12,7 @@ pub struct Joueur {
 
 impl Joueur {
     pub fn nouveau(nom: String) -> Joueur {
-        let cour = Cour::nouvelle_cour();
+        let cour = Cour::nouvelle();
         Joueur {
             nom,
             clef: 2,
@@ -46,5 +46,40 @@ impl Joueur {
     }
     pub fn ajouter_reduction_village(&mut self) {
         self.reduction_village += 1
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Joueur;
+
+    #[test]
+    fn nouveau_initialise_les_ressources_par_defaut() {
+        let joueur = Joueur::nouveau("alice".to_string());
+
+        assert_eq!(joueur.nom, "alice");
+        assert_eq!(joueur.clef, 2);
+        assert_eq!(joueur.or, 15);
+        assert_eq!(joueur.points, 0);
+        assert_eq!(joueur.reduction_chateau, 0);
+        assert_eq!(joueur.reduction_village, 0);
+    }
+
+    #[test]
+    fn enlever_or_est_saturant() {
+        let mut joueur = Joueur::nouveau("alice".to_string());
+
+        joueur.enlever_or(40);
+
+        assert_eq!(joueur.or, 0);
+    }
+
+    #[test]
+    fn enlever_clef_est_saturant() {
+        let mut joueur = Joueur::nouveau("alice".to_string());
+
+        joueur.enlever_clef(40);
+
+        assert_eq!(joueur.clef, 0);
     }
 }

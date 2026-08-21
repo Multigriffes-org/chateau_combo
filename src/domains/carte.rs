@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum Erreur {
     SerdeParsError,
     UnreadableFile,
@@ -23,12 +23,6 @@ pub enum Blason {
     Artisan,
     Paysan,
 }
-
-//impl u8 {
-//    fn default_bourse() -> u8 {
-//        2
-//    }
-//}
 
 #[derive(Clone, PartialEq, Deserialize, Serialize, Debug)]
 pub struct Bourse {
@@ -161,7 +155,7 @@ impl Carte {
     }
 }
 
-#[derive(PartialEq)]
+#[derive(PartialEq, Debug)]
 pub enum EmplacementCarte {
     Vide,
     VillageRetourne,
@@ -169,10 +163,9 @@ pub enum EmplacementCarte {
     Occupe(Carte),
 }
 
+#[cfg(test)]
 mod tests {
-    #[allow(unused_imports)]
     use crate::domains::carte::{Blason, Carte, Origine};
-    #[allow(unused_imports)]
     use std::fs;
 
     #[test]
@@ -205,5 +198,44 @@ mod tests {
             "output/json/serialized_chateau.json",
             serde_json::to_string_pretty(&deserialized_chateau).unwrap(),
         );
+    }
+
+    #[test]
+    fn test_nouvelles_from_json_fichier_introuvable() {
+        let cartes = Carte::nouvelles_from_json("src/assets/introuvable.json");
+        assert_eq!(cartes, Err(crate::domains::carte::Erreur::UnreadableFile));
+    }
+
+    #[test]
+    fn test_nbr_blason_simple_et_double() {
+        let simple = Carte::nouvelle(
+            "simple",
+            Origine::Village,
+            1,
+            Blason::Artisan,
+            Blason::Vide,
+            false,
+        );
+        let double = Carte::nouvelle(
+            "double",
+            Origine::Chateau,
+            2,
+            Blason::Artisan,
+            Blason::Religieux,
+            false,
+        );
+
+        assert_eq!(simple.nbr_blason(), 1);
+        assert_eq!(double.nbr_blason(), 2);
+        assert_eq!(double.nbr_blason_type(Blason::Artisan), 1);
+        assert_eq!(double.nbr_blason_type(Blason::Religieux), 1);
+    }
+
+    #[test]
+    fn test_bourse_ajouter_est_saturant() {
+        let mut bourse = crate::domains::carte::Bourse::nouvelle(3);
+        bourse.ajouter(1);
+        bourse.ajouter(10);
+        assert_eq!(bourse.argent_manquant(), 0);
     }
 }
